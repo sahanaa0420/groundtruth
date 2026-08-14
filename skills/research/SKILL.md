@@ -1,6 +1,6 @@
 ---
 name: research
-description: Use whenever the user wants something researched properly - a question, a claim, a technology, a market, a person's work, a decision, a paper, a domain they're new to, or a brief someone handed them. Establishes ground truth from primary sources, fans out in parallel on disjoint questions, chases contradictions, verifies what can be verified, and delivers in whatever shape fits. Trigger: /research
+description: "Use whenever the user wants something researched properly - a question, a claim, a technology, a market, a person's work, a decision, a paper, a domain they're new to, or a brief someone handed them. Establishes ground truth from primary sources, fans out in parallel on disjoint questions, chases contradictions, verifies what can be verified, and delivers in whatever shape fits. Trigger: /research"
 ---
 
 # Research
