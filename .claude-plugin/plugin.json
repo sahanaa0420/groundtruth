@@ -1,0 +1,23 @@
+{
+  "name": "research",
+  "version": "1.0.0",
+  "description": "A research skill that optimizes for being right rather than looking thorough: primary sources before fan-out, contradictions chased to origin, claims verified before they ship.",
+  "author": {
+    "name": "sahanaa0420",
+    "url": "https://github.com/sahanaa0420"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/sahanaa0420/claude-research-skill",
+  "homepage": "https://github.com/sahanaa0420/claude-research-skill",
+  "keywords": [
+    "research",
+    "claude-code-plugin",
+    "primary-sources",
+    "verification",
+    "multi-agent",
+    "fact-checking"
+  ],
+  "skills": [
+    "./skills/research"
+  ]
+}

@@ -12,29 +12,41 @@ This skill enforces a different method:
 
 ## Install
 
+### As a plugin (recommended)
+
+In Claude Code:
+
+```
+/plugin marketplace add sahanaa0420/claude-research-skill
+/plugin install research@sahanaa0420-skills
+```
+
+Then invoke it with `/research:research`, or just describe what you need — the
+skill is written to trigger on its own when a question needs to hold up.
+
+Updating later is `/plugin update research@sahanaa0420-skills`.
+
+### Manual
+
+If you'd rather not use the plugin system:
+
 ```bash
 git clone https://github.com/sahanaa0420/claude-research-skill.git
 cd claude-research-skill
 
-# macOS / Linux
-./install.sh
-
-# Windows (PowerShell)
-.\install.ps1
+./install.sh       # macOS / Linux
+.\install.ps1      # Windows (PowerShell)
 ```
 
-Or copy the two files by hand:
+Both scripts back up any existing files to `.bak` before writing. Or copy the
+two files by hand:
 
 ```
 skills/research/SKILL.md   →  ~/.claude/skills/research/SKILL.md
 agents/research-leg.md     →  ~/.claude/agents/research-leg.md
 ```
 
-Then in Claude Code:
-
-```
-/research <anything>
-```
+Installed this way it's invoked as `/research`.
 
 ---
 
@@ -115,8 +127,10 @@ These override any pull toward a stronger-looking answer.
 ## What's in the box
 
 ```
-skills/research/SKILL.md   the method — invoked as /research
-agents/research-leg.md     the subagent one research leg runs as
+.claude-plugin/plugin.json       plugin manifest
+.claude-plugin/marketplace.json  lets the repo be added as a marketplace
+skills/research/SKILL.md         the method
+agents/research-leg.md           the subagent one research leg runs as
 ```
 
 `research-leg` is separate on purpose. What makes the fan-out work isn't parallelism, it's that each leg **reports contradictions upward instead of silently working around them.** A single agent can't reproduce that — it has nothing to contradict.

@@ -1,0 +1,20 @@
+{
+  "name": "sahanaa0420-skills",
+  "description": "Skills and agents for Claude Code by sahanaa0420",
+  "owner": {
+    "name": "sahanaa0420",
+    "url": "https://github.com/sahanaa0420"
+  },
+  "plugins": [
+    {
+      "name": "research",
+      "description": "A research skill that optimizes for being right rather than looking thorough: primary sources before fan-out, contradictions chased to origin, claims verified before they ship.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "sahanaa0420",
+        "url": "https://github.com/sahanaa0420"
+      }
+    }
+  ]
+}
