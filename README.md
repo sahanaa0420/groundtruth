@@ -4,9 +4,29 @@ A research skill for [Claude Code](https://claude.com/claude-code) that optimize
 
 Most AI research fails the same way: it searches widely, summarizes confidently, and quietly builds on a claim that came from a blog post citing another blog post. The answer sounds authoritative and collapses the moment someone who knows the field asks *"how do you know?"*
 
-This skill enforces a different method:
+The failure this prevents isn't laziness. It's a competent agent, under time
+pressure, accepting a plausible secondary source, hedging the language slightly,
+and shipping a claim it never checked.
 
-> **Primary sources before anything else. Fan out on disjoint questions. Treat contradictions as the highest-value output. Verify what can be verified. Separate what's established from what's inferred.**
+## The Iron Law
+
+```
+NO CLAIM WITHOUT A TRACEABLE SOURCE OR A TEST YOU RAN
+```
+
+Three ways that gets violated while feeling compliant:
+
+- **Hedging is not verifying.** "Reportedly", "appears to" converts an unchecked
+  claim into one you've now published with a disclaimer. Trace it or cut it.
+- **Attribution is not verification.** "According to X" counts only if you read X.
+  Citing a source you found quoted elsewhere is citing the quoter.
+- **Volume is not evidence.** Ten searches surfacing the same summary is one
+  source, read ten times.
+
+The skill ships a **rationalization table** (eleven excuses with their rebuttals)
+and a **red-flags list** — phrases like *"studies show"*, *"widely regarded as"*,
+or reaching for a hedge word, that signal you're about to ship something
+unverified.
 
 ---
 
