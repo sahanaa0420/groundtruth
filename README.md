@@ -1,12 +1,12 @@
-# claude-research-skill
+# GroundTruth — research skills for Claude Code
 
-A research skill for [Claude Code](https://claude.com/claude-code) that optimizes for **being right** rather than for looking thorough.
+**GroundTruth is a [Claude Code](https://claude.com/claude-code) plugin that makes AI research verifiable.** It enforces primary sources, traceable claims, and verification before anything is stated as fact — so the answer holds up when someone who knows the field asks *"how do you know?"*
 
-Most AI research fails the same way: it searches widely, summarizes confidently, and quietly builds on a claim that came from a blog post citing another blog post. The answer sounds authoritative and collapses the moment someone who knows the field asks *"how do you know?"*
+Most AI research fails the same way: it searches widely, summarizes confidently, and quietly builds on a claim that came from a blog post citing another blog post.
 
-The failure this prevents isn't laziness. It's a competent agent, under time
-pressure, accepting a plausible secondary source, hedging the language slightly,
-and shipping a claim it never checked.
+The failure isn't laziness. It's a competent agent, under time pressure, accepting a plausible secondary source, hedging the language slightly, and shipping a claim it never checked.
+
+---
 
 ## The Iron Law
 
@@ -16,17 +16,11 @@ NO CLAIM WITHOUT A TRACEABLE SOURCE OR A TEST YOU RAN
 
 Three ways that gets violated while feeling compliant:
 
-- **Hedging is not verifying.** "Reportedly", "appears to" converts an unchecked
-  claim into one you've now published with a disclaimer. Trace it or cut it.
-- **Attribution is not verification.** "According to X" counts only if you read X.
-  Citing a source you found quoted elsewhere is citing the quoter.
-- **Volume is not evidence.** Ten searches surfacing the same summary is one
-  source, read ten times.
+- **Hedging is not verifying.** "Reportedly", "appears to" converts an unchecked claim into one you've now published with a disclaimer. Trace it or cut it.
+- **Attribution is not verification.** "According to X" counts only if you read X. Citing a source you found quoted elsewhere is citing the quoter.
+- **Volume is not evidence.** Ten searches surfacing the same summary is one source, read ten times.
 
-The skill ships a **rationalization table** (eleven excuses with their rebuttals)
-and a **red-flags list** — phrases like *"studies show"*, *"widely regarded as"*,
-or reaching for a hedge word, that signal you're about to ship something
-unverified.
+The skill ships a **rationalization table** (eleven excuses with rebuttals) and a **red-flags list** — phrases like *"studies show"*, *"widely regarded as"*, or reaching for a hedge word, which signal you're about to ship something unverified.
 
 ---
 
@@ -37,29 +31,25 @@ unverified.
 In Claude Code:
 
 ```
-/plugin marketplace add sahanaa0420/claude-research-skill
-/plugin install research@sahanaa0420-skills
+/plugin marketplace add sahanaa0420/groundtruth
+/plugin install groundtruth@sahanaa0420-skills
 ```
 
-Then invoke it with `/research:research`, or just describe what you need — the
-skill is written to trigger on its own when a question needs to hold up.
+Invoke with `/groundtruth:research`, or just describe what you need — the skill is written to trigger on its own when a claim is about to be stated as fact.
 
-Updating later is `/plugin update research@sahanaa0420-skills`.
+Update later with `/plugin update groundtruth@sahanaa0420-skills`.
 
 ### Manual
 
-If you'd rather not use the plugin system:
-
 ```bash
-git clone https://github.com/sahanaa0420/claude-research-skill.git
-cd claude-research-skill
+git clone https://github.com/sahanaa0420/groundtruth.git
+cd groundtruth
 
 ./install.sh       # macOS / Linux
 .\install.ps1      # Windows (PowerShell)
 ```
 
-Both scripts back up any existing files to `.bak` before writing. Or copy the
-two files by hand:
+Both scripts back up existing files to `.bak` before writing. Or copy by hand:
 
 ```
 skills/research/SKILL.md   →  ~/.claude/skills/research/SKILL.md
@@ -70,9 +60,9 @@ Installed this way it's invoked as `/research`.
 
 ---
 
-## What it does
+## The method
 
-### Phase 0 — Pin down what's actually being asked
+### Phase 0 — What is actually being asked
 The real question (often narrower or broader than what was typed), the decision it serves, the depth needed, and **who will push back on the answer**. You write for that person.
 
 ### Phase 1 — Ground truth, from primary sources, before any fan-out
@@ -94,16 +84,17 @@ The base layer is never delegated and never built from secondary material.
 Three patterns that repeatedly turn out to be the whole answer:
 
 1. **Generic advice about a topic is usually written for a different configuration of that topic.** The guide assumes a setup that isn't yours; the benchmark ran on hardware you don't have; the regulation has an exemption that applies to you. The mismatch is often where all the value is.
-2. **A number everyone quotes is often from a different study than the one at hand.** Trace headline figures to the exact table, configuration and population before repeating them.
-3. **Consensus is evidence about belief, not about truth.** Ten sources agreeing usually means nine copied one. Find the origin.
+2. **A number everyone quotes is often from a different study than the one at hand.** Trace to the exact table, configuration, population, year.
+3. **Consensus is evidence about belief, not truth.** Ten sources agreeing usually means nine copied one. Find the origin.
 
 ### Phase 2 — Parallel fan-out
 3–5 `research-leg` subagents on **disjoint questions**, each owning exactly one output file, each handed the Phase 1 facts table, each returning ≤400 words so the orchestrator's context survives reconciliation.
 
 ### Phase 3 — Reconcile; contradictions are the product
-When a leg contradicts the base layer, it gets chased to a primary source — not averaged, not quietly resolved in favour of what was already written. Corrections propagate to everything downstream. Flattering claims that the evidence undercuts get killed.
+When a leg contradicts the base layer, it gets chased to a primary source — not averaged, not quietly resolved in favour of what was already written. Corrections propagate to everything downstream. Flattering claims the evidence undercuts get killed.
 
 ### Phase 4 — Verify what's verifiable
+
 | Claim type | Check |
 |---|---|
 | Runnable | Run it. Install, import, execute, check the version. |
@@ -122,25 +113,21 @@ Chat answer / brief / report / kit-with-working-code. The smallest shape that ca
 
 ## It scales down
 
-Reaching for this is cheap — it is not a heavyweight ritual for every question.
+This is not a ritual for every question.
 
 - **A settled fact** → primary source, verify, answer. One or two tool calls.
 - **A single real question** → Phase 1 and 4 only. No fan-out.
-- **Contested, or you'll be challenged on it** → the full thing.
+- **Contested, or you'll be challenged on it** → the full method.
 
-Two things never drop, at any size: **primary sources**, and **verifying what's verifiable**.
+Two things never drop, at any size: **primary sources**, and **verifying what's verifiable**. Scaling down means fewer claims, not softer checks.
 
 ---
 
-## The honesty rules
+## When NOT to use it
 
-These override any pull toward a stronger-looking answer.
-
-- Distinguish *verified* from *inferred* from *plausible* on every claim that matters. Volume of research is not evidence.
-- Report what couldn't be verified **in the deliverable itself**, not just in passing.
-- A subagent finding the orchestrator wrong is the fan-out working. Route the correction through; don't defend the earlier version.
-- Parallel agents share one model's blind spots. Their agreement is weak evidence; a primary source is strong evidence.
-- If the honest answer is *"this is genuinely unsettled"* or *"this can't be established from available sources"* — say that. An overclaimed answer fails at exactly the moment it's relied on.
+- **Designing or building something.** That's a brainstorming problem. GroundTruth establishes what's true about the outside world; it doesn't elicit what you want to make.
+- **You want a fast unverified take.** Ask for one, labelled as such.
+- **Questions about your own codebase.** Read the code — it's the primary source.
 
 ---
 
@@ -153,15 +140,31 @@ skills/research/SKILL.md         the method
 agents/research-leg.md           the subagent one research leg runs as
 ```
 
-`research-leg` is separate on purpose. What makes the fan-out work isn't parallelism, it's that each leg **reports contradictions upward instead of silently working around them.** A single agent can't reproduce that — it has nothing to contradict.
+`research-leg` is separate on purpose. What makes the fan-out work isn't parallelism — it's that each leg **reports contradictions upward instead of silently working around them.** A single agent can't reproduce that; it has nothing to contradict.
+
+---
+
+## Status
+
+**v1.0.0 — working, not yet evaluated.**
+
+The rationalization table reflects reasoning about how an agent fails under pressure, not failures observed in a controlled run. By the standard in [`superpowers:writing-skills`](https://github.com/obra/superpowers) — baseline pressure scenarios before the skill is written — this hasn't been through RED-GREEN-REFACTOR yet.
+
+That evaluation is the next piece of work: a research task with a known right answer and a tempting wrong one, run with and without the skill, comparing whether behaviour actually changes.
+
+Stating this rather than implying it's been tested is the same standard the skill asks of everything else.
+
+---
+
+## Roadmap
+
+Domain skills under the same namespace, once the core is evaluated — `groundtruth:market`, `groundtruth:academic`, `groundtruth:legal`. Each would carry only its own primary-source map and domain traps, deferring to the core for method. Five copies of the same discipline would be dilution, not coverage.
 
 ---
 
 ## Requirements
 
-Claude Code with skills and subagents enabled. No dependencies, no API keys, no build step — two markdown files.
-
----
+Claude Code with skills and subagents enabled. No dependencies, no API keys, no build step.
 
 ## License
 

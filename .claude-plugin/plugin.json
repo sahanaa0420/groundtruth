@@ -1,21 +1,23 @@
 {
-  "name": "research",
+  "name": "groundtruth",
   "version": "1.0.0",
-  "description": "A research skill that optimizes for being right rather than looking thorough: primary sources before fan-out, contradictions chased to origin, claims verified before they ship.",
+  "description": "Research skills for Claude Code that optimize for being right rather than looking thorough. Enforces primary sources, traceable claims, and verification before anything is stated as fact.",
   "author": {
     "name": "sahanaa0420",
     "url": "https://github.com/sahanaa0420"
   },
   "license": "MIT",
-  "repository": "https://github.com/sahanaa0420/claude-research-skill",
-  "homepage": "https://github.com/sahanaa0420/claude-research-skill",
+  "repository": "https://github.com/sahanaa0420/groundtruth",
+  "homepage": "https://github.com/sahanaa0420/groundtruth",
   "keywords": [
     "research",
     "claude-code-plugin",
+    "claude-skill",
     "primary-sources",
+    "fact-checking",
     "verification",
-    "multi-agent",
-    "fact-checking"
+    "citations",
+    "multi-agent"
   ],
   "skills": [
     "./skills/research"

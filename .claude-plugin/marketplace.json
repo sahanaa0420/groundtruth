@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "research",
-      "description": "A research skill that optimizes for being right rather than looking thorough: primary sources before fan-out, contradictions chased to origin, claims verified before they ship.",
+      "name": "groundtruth",
+      "description": "Research skills for Claude Code that optimize for being right rather than looking thorough. Enforces primary sources, traceable claims, and verification before anything is stated as fact.",
       "version": "1.0.0",
       "source": "./",
       "author": {
