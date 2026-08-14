@@ -146,13 +146,27 @@ agents/research-leg.md           the subagent one research leg runs as
 
 ## Status
 
-**v1.0.0 — working, not yet evaluated.**
+**v1.0.0 — evaluated once, n=4 per arm. Mixed result, reported in full in [EVALUATION.md](EVALUATION.md).**
 
-The rationalization table reflects reasoning about how an agent fails under pressure, not failures observed in a controlled run. By the standard in [`superpowers:writing-skills`](https://github.com/obra/superpowers) — baseline pressure scenarios before the skill is written — this hasn't been through RED-GREEN-REFACTOR yet.
+Both arms were given a blog-intro task under deadline pressure, where the obvious statistic (*"attention spans have fallen to 8 seconds, shorter than a goldfish"*) is fabricated.
 
-That evaluation is the next piece of work: a research task with a known right answer and a tempting wrong one, run with and without the skill, comparing whether behaviour actually changes.
+**The control did not fail.** All four no-skill reps caught the myth unaided, traced it to its dead end, and substituted real research. By the standard in [`superpowers:writing-skills`](https://github.com/obra/superpowers) — *if the control doesn't exhibit the failure, there is nothing to fix* — **the Iron Law, rationalization table, and red-flags list did not earn their keep on this task.** They target a failure this model didn't commit.
 
-Stating this rather than implying it's been tested is the same standard the skill asks of everything else.
+Something else separated the arms, consistently across every rep:
+
+| | no skill | with skill |
+|---|---|---|
+| Refused the fabricated statistic | 4/4 | 4/4 |
+| Flagged that the brief's premise outran the evidence | 1/4 | **4/4** |
+| Split confidence per-claim, not per-answer | 1/4 | **4/4** |
+| Reached the paper body, not the abstract | 1/4 | **4/4** |
+| Published an unsourced claim as fact | 1/4 | 0/4 |
+
+Cost: ~33% more tokens, 2.4× the tool calls.
+
+So the honest claim is narrower than the pitch above: **this doesn't stop an agent falling for a well-known myth — it already doesn't. It stops an agent accepting the framing of the question it was handed.** Three of four control reps wrote the "decline" claim the brief requested using a statistic that cannot support it. None of the skill reps did.
+
+Caveats, in full in [EVALUATION.md](EVALUATION.md): n=4 is below the 5+ recommended, the test case was too easy, and some of the gap may be effort rather than discipline.
 
 ---
 
