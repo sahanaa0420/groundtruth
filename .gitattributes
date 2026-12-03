@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.ps1 text eol=crlf
+
+# Language stats: this is a Markdown skills plugin, so count the skill and agent files, not the installers.
+skills/**/*.md linguist-detectable=true
+agents/**/*.md linguist-detectable=true
+install.ps1 linguist-detectable=false
+install.sh linguist-detectable=false
